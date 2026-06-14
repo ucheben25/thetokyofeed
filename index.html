@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>東京フィード | Tokyo Feed – Real Japan, Front Row</title>
+<meta name="description" content="Experience real Japan from the front row. Culture news, J-League & sports, street food & travel guides — everything Tokyo in one place."/>
+<meta property="og:title" content="東京フィード | Tokyo Feed"/>
+<meta property="og:description" content="Culture, sports, food & travel from the heart of Tokyo."/>
+<meta property="og:type" content="website"/>
+<meta name="theme-color" content="#0d1117"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Open+Sans:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+/* =====================================================
+   TOKYO FEED — COMPLETE INLINE STYLESHEET
+   ===================================================== */
+
+/* --- RESET --- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Lora',Georgia,serif;background:#0d1117;color:#e6edf3;overflow-x:hidden;line-height:1.7}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{cursor:pointer;font-family:inherit}
+input,textarea,select{font-family:inherit}
+
+/* --- VARIABLES --- */
+:root{
+  --teal:#25a186;--teal-l:#2ec4a0;--teal-d:#1b7d67;
+  --gold:#f0a500;
+  --bg:#0d1117;--bg-card:#161b22;--bg-card2:#1c2230;
+  --border:rgba(255,255,255,.08);
+  --text:#e6edf3;--muted:#8b949e;
+  --r:12px;--rl:20px;
+  --sh:0 4px 24px rgba(0,0,0,.35);--shl:0 8px 48px rgba(0,0,0,.5);
+  --t:.3s cubic-bezier(.4,0,.2,1);
+  --sans:'Open Sans',system-ui,sans-serif;--jp:'Noto Sans JP',sans-serif;
+  --nav:68px
+}
+
+/* --- UTILITIES --- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.hidden{display:none!important}
+.accent{color:var(--teal)}
+
+/* --- PAGE SYSTEM (SPA routing) --- */
+.page{display:none}
+.page.active{display:block}
+.page-fade{animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav);
+  background:rgba(13,17,23,.85);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:background var(--t),box-shadow var(--t)
+}
+.navbar.scrolled{background:rgba(13,17,23,.97);box-shadow:0 2px 32px rgba(0,0,0,.4)}
+.nav-inner{
+  display:flex;align-items:center;gap:16px;
+  height:var(--nav);max-width:1240px;margin:0 auto;padding:0 24px
+}
+.nav-logo{display:flex;flex-direction:column;line-height:1;flex-shrink:0;cursor:pointer}
+.logo-jp{font-family:var(--jp);font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.05em}
+.logo-en{font-family:var(--sans);font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.2em}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-link{
+  font-family:var(--sans);font-size:12px;font-weight:600;
+  color:var(--muted);padding:7px 11px;border-radius:8px;
+  transition:color var(--t),background var(--t);
+  letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap
+}
+.nav-link:hover,.nav-link.active{color:var(--teal);background:rgba(37,161,134,.1)}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-left:8px}
+.search-btn{background:none;border:none;color:var(--muted);display:flex;align-items:center;padding:8px;border-radius:8px;transition:color var(--t),background var(--t)}
+.search-btn:hover{color:var(--teal);background:rgba(37,161,134,.1)}
+.hamburger{display:none;background:none;border:none;flex-direction:column;gap:5px;padding:8px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:var(--t)}
+
+/* Search bar */
+.search-bar{
+  position:absolute;top:var(--nav);left:0;right:0;
+  background:rgba(22,27,34,.98);border-bottom:1px solid var(--border);
+  padding:16px 24px;transform:translateY(-120%);opacity:0;
+  transition:transform var(--t),opacity var(--t);pointer-events:none
+}
+.search-bar.open{transform:translateY(0);opacity:1;pointer-events:all}
+.search-bar-inner{
+  max-width:640px;margin:0 auto;
+  display:flex;align-items:center;gap:12px;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:12px;padding:10px 16px
+}
+.search-bar-inner svg{color:var(--muted);flex-shrink:0}
+.search-bar-inner input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:var(--sans);font-size:15px}
+.search-bar-inner input::placeholder{color:var(--muted)}
+.search-close{background:none;border:none;color:var(--muted);display:flex;align-items:center;padding:4px;transition:color var(--t)}
+.search-close:hover{color:var(--teal)}
+
+/* Mobile menu */
+.mobile-overlay{display:none;position:fixed;inset:0;z-index:1099;background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.mobile-overlay.open{display:block}
+.mobile-menu{
+  position:fixed;top:0;right:0;bottom:0;z-index:1100;
+  width:280px;background:var(--bg-card);border-left:1px solid var(--border);
+  display:flex;flex-direction:column;padding:24px;
+  transform:translateX(100%);transition:transform var(--t);overflow-y:auto
+}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-close{background:none;border:none;color:var(--muted);align-self:flex-end;padding:8px;margin-bottom:12px;display:flex;align-items:center}
+.mobile-logo{margin-bottom:28px}
+.mobile-logo .logo-jp{font-size:18px}
+.mobile-link{
+  font-family:var(--sans);font-size:14px;font-weight:600;
+  color:var(--muted);padding:13px 0;border-bottom:1px solid var(--border);
+  transition:color var(--t);text-transform:uppercase;letter-spacing:.08em;cursor:pointer
+}
+.mobile-link:hover,.mobile-link.active{color:var(--teal)}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--sans);font-size:14px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;
+  padding:13px 28px;border-radius:10px;border:2px solid transparent;
+  transition:all var(--t);cursor:pointer;white-space:nowrap
+}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-l);transform:translateY(-2px);box-shadow:0 6px 24px rgba(37,161,134,.35)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#fff;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--teal);border-color:var(--teal)}
+.btn-outline:hover{background:var(--teal);color:#fff;transform:translateY(-2px);box-shadow:0 6px 24px rgba(37,161,134,.3)}
+.btn-sm{padding:10px 18px;font-size:13px}
+
+/* =====================================================
+   BADGES & META
+   ===================================================== */
+.badge{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:4px 10px;border-radius:100px}
+.b-culture{background:rgba(130,80,255,.2);color:#a78bfa}
+.b-sports{background:rgba(239,68,68,.2);color:#f87171}
+.b-food{background:rgba(251,146,60,.2);color:#fb923c}
+.b-travel{background:rgba(37,161,134,.2);color:var(--teal-l)}
+.b-mini{background:rgba(240,165,0,.15);color:var(--gold)}
+.post-meta{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:13px;color:var(--muted)}
+.dot{color:var(--muted)}
+.post-tag{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);padding:4px 10px;border:1px solid var(--border);border-radius:100px;transition:all var(--t)}
+.post-tag:hover{color:var(--teal);border-color:var(--teal)}
+.read-more{display:inline-flex;align-items:center;gap:4px;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.08em;margin-top:8px;transition:gap var(--t),color var(--t);cursor:pointer}
+.read-more:hover{gap:8px;color:var(--teal-l)}
+
+/* =====================================================
+   SECTION HEADERS
+   ===================================================== */
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.sec-title{font-family:var(--sans);font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.see-all{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.1em;transition:color var(--t);cursor:pointer}
+.see-all:hover{color:var(--teal-l)}
+
+/* =====================================================
+   HERO (HOME)
+   ===================================================== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-top:var(--nav)}
+.hero-bg{position:absolute;inset:0}
+.hero-img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,17,23,.93) 0%,rgba(13,17,23,.7) 50%,rgba(37,161,134,.12) 100%)}
+.hero-content{position:relative;z-index:2;max-width:820px;padding:0 24px 0 max(24px,calc((100vw - 1240px)/2 + 24px))}
+.hero-tag-row{margin-bottom:20px}
+.hero-tag{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;background:rgba(37,161,134,.15);color:var(--teal);border:1px solid rgba(37,161,134,.35);border-radius:100px;padding:6px 16px}
+.hero-title{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:700;line-height:1.15;margin-bottom:20px;color:#fff}
+.hero-jp{display:block;font-family:var(--jp);font-size:clamp(1.4rem,3.5vw,2.5rem);color:var(--teal);margin-bottom:8px;letter-spacing:.05em}
+.hero-div{color:var(--muted);margin:0 8px}
+.hero-sub{font-family:var(--sans);font-size:16px;color:var(--muted);margin-bottom:36px;letter-spacing:.05em}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted);font-family:var(--sans);font-size:10px;letter-spacing:.2em;z-index:2;animation:scrollPulse 2s ease-in-out infinite}
+.hero-scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--muted),transparent)}
+@keyframes scrollPulse{0%,100%{opacity:.5;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(6px)}}
+
+/* =====================================================
+   TICKER
+   ===================================================== */
+.ticker{background:var(--teal-d);display:flex;align-items:center;overflow:hidden;height:44px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ticker-label{flex-shrink:0;background:var(--teal);color:#fff;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.2em;padding:0 20px;height:100%;display:flex;align-items:center;border-right:2px solid rgba(255,255,255,.2)}
+.ticker-wrap{flex:1;overflow:hidden}
+.ticker-track{display:flex;gap:48px;white-space:nowrap;font-family:var(--sans);font-size:13px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.02em;animation:tickScroll 40s linear infinite}
+.ticker-track span{padding-right:48px}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tickScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* =====================================================
+   HOME — FEATURED POST
+   ===================================================== */
+.feat-section{padding:80px 0}
+.feat-post{display:grid;grid-template-columns:1fr 1fr;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden}
+.feat-img-wrap{position:relative;aspect-ratio:16/10;overflow:hidden}
+.feat-img-wrap .badge{position:absolute;top:20px;left:20px;z-index:2}
+.feat-img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.feat-post:hover .feat-img{transform:scale(1.04)}
+.feat-text{display:flex;flex-direction:column;justify-content:center;padding:48px 48px 48px 0;gap:16px}
+.feat-title{font-family:var(--sans);font-size:clamp(1.3rem,2.5vw,1.7rem);font-weight:800;line-height:1.3;color:var(--text)}
+.feat-title a,.feat-title span{transition:color var(--t);cursor:pointer}
+.feat-title a:hover,.feat-title span:hover{color:var(--teal)}
+.feat-excerpt{color:var(--muted);line-height:1.75;font-size:15px}
+.feat-tags{display:flex;gap:8px;flex-wrap:wrap}
+
+/* =====================================================
+   HOME — CATEGORY STRIPS
+   ===================================================== */
+.cat-section{padding:0 0 80px}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cat-strip{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rl);padding:32px}
+.strip-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.strip-title{font-family:var(--sans);font-size:18px;font-weight:800;color:var(--text)}
+.strip-see-all{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.1em;cursor:pointer;transition:color var(--t)}
+.strip-see-all:hover{color:var(--teal-l)}
+.strip-main{display:flex;flex-direction:column;gap:16px;margin-bottom:24px}
+.strip-main-img-link{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;cursor:pointer}
+.strip-main-img-link .badge{position:absolute;top:12px;left:12px;z-index:2}
+.strip-main-img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.strip-main-img-link:hover .strip-main-img{transform:scale(1.05)}
+.strip-main-t{font-family:var(--sans);font-size:16px;font-weight:700;line-height:1.4;color:var(--text)}
+.strip-main-t span{cursor:pointer;transition:color var(--t)}
+.strip-main-t span:hover{color:var(--teal)}
+.strip-main-exc{color:var(--muted);font-size:14px;line-height:1.65}
+.side-posts{display:flex;flex-direction:column}
+.side-post{padding:14px 0;border-top:1px solid var(--border)}
+.side-meta{font-family:var(--sans);font-size:12px;color:var(--muted);margin-bottom:5px}
+.side-t{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--text);line-height:1.45;transition:color var(--t);cursor:pointer}
+.side-t:hover{color:var(--teal)}
+
+/* =====================================================
+   HOME — TRAVEL SECTION
+   ===================================================== */
+.travel-section{padding:0 0 80px}
+.travel-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.travel-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:transform var(--t),box-shadow var(--t)}
+.travel-card:hover{transform:translateY(-4px);box-shadow:var(--shl)}
+.tc-img-link{display:block;aspect-ratio:16/10;overflow:hidden;cursor:pointer}
+.tc-img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.tc-img-link:hover .tc-img{transform:scale(1.05)}
+.tc-body{padding:28px;display:flex;flex-direction:column;gap:12px}
+.tc-title{font-family:var(--sans);font-size:18px;font-weight:800;line-height:1.35;color:var(--text)}
+.tc-title span{cursor:pointer;transition:color var(--t)}
+.tc-title span:hover{color:var(--teal)}
+.tc-exc{color:var(--muted);font-size:14px;line-height:1.7}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mini-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:transform var(--t)}
+.mini-card:hover{transform:translateY(-3px)}
+.mini-img-link{display:block;aspect-ratio:16/9;overflow:hidden;cursor:pointer}
+.mini-img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.mini-img-link:hover .mini-img{transform:scale(1.06)}
+.mini-body{padding:12px 14px}
+.mini-t{display:block;font-family:var(--sans);font-size:13px;font-weight:700;line-height:1.4;color:var(--text);transition:color var(--t);cursor:pointer;margin-top:6px}
+.mini-t:hover{color:var(--teal)}
+
+/* =====================================================
+   NEWSLETTER
+   ===================================================== */
+.nl-section{position:relative;padding:100px 24px;overflow:hidden;text-align:center}
+.nl-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0f2027,#1b3a3e,#0f3027)}
+.nl-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 0%,rgba(37,161,134,.22) 0%,transparent 70%)}
+.nl-content{position:relative;z-index:1;max-width:600px;margin:0 auto}
+.nl-icon{font-family:var(--jp);font-size:48px;font-weight:700;color:var(--teal);margin-bottom:20px;line-height:1;text-shadow:0 0 40px rgba(37,161,134,.5)}
+.nl-title{font-family:var(--sans);font-size:clamp(1.6rem,4vw,2.5rem);font-weight:800;color:#fff;margin-bottom:14px;line-height:1.2}
+.nl-sub{color:rgba(255,255,255,.65);font-size:16px;margin-bottom:36px;font-family:var(--sans)}
+.nl-form{margin-bottom:14px}
+.nl-input-wrap{display:flex;gap:12px;max-width:480px;margin:0 auto}
+.nl-input-wrap input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:13px 18px;color:#fff;font-family:var(--sans);font-size:15px;outline:none;transition:border-color var(--t)}
+.nl-input-wrap input::placeholder{color:rgba(255,255,255,.4)}
+.nl-input-wrap input:focus{border-color:var(--teal)}
+.nl-privacy{font-family:var(--sans);font-size:12px;color:rgba(255,255,255,.4)}
+.nl-privacy a{color:var(--teal);cursor:pointer}
+.nl-success{background:rgba(37,161,134,.2);border:1px solid var(--teal);border-radius:12px;padding:16px 24px;margin-top:16px;font-family:var(--sans);font-size:15px;color:var(--teal-l);display:flex;align-items:center;justify-content:center;gap:10px}
+
+/* =====================================================
+   HOME — RECENT GRID
+   ===================================================== */
+.recent-section{padding:80px 0}
+.recent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:48px}
+.rc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:transform var(--t),box-shadow var(--t)}
+.rc:hover{transform:translateY(-4px);box-shadow:var(--shl)}
+.rc-img-link{display:block;aspect-ratio:16/10;overflow:hidden;cursor:pointer}
+.rc-img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.rc-img-link:hover .rc-img{transform:scale(1.05)}
+.rc-body{padding:20px;display:flex;flex-direction:column;gap:8px}
+.rc-title{font-family:var(--sans);font-size:15px;font-weight:700;line-height:1.4;color:var(--text)}
+.rc-title span{cursor:pointer;transition:color var(--t)}
+.rc-title span:hover{color:var(--teal)}
+.rc-exc{color:var(--muted);font-size:13px;line-height:1.65}
+.load-more-wrap{text-align:center}
+
+/* =====================================================
+   CATEGORY PAGE HERO BANNER
+   ===================================================== */
+.cat-hero{position:relative;height:380px;display:flex;align-items:flex-end;padding-top:var(--nav);overflow:hidden}
+.cat-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat-hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,.95) 0%,rgba(13,17,23,.5) 60%,transparent 100%)}
+.cat-hero-content{position:relative;z-index:2;padding:40px 24px;max-width:1240px;width:100%;margin:0 auto}
+.cat-hero-tag{font-family:var(--sans);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.2em;color:var(--teal);margin-bottom:10px}
+.cat-hero-title{font-family:var(--sans);font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:12px}
+.cat-hero-sub{font-family:var(--sans);font-size:15px;color:rgba(255,255,255,.6);max-width:600px}
+
+/* =====================================================
+   ARTICLE GRID (Category Pages)
+   ===================================================== */
+.art-section{padding:60px 0 80px}
+.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.art-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:transform var(--t),box-shadow var(--t)}
+.art-card:hover{transform:translateY(-4px);box-shadow:var(--shl)}
+.ac-img-wrap{position:relative;aspect-ratio:16/10;overflow:hidden}
+.ac-img-wrap .badge{position:absolute;top:12px;left:12px;z-index:2}
+.ac-img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.art-card:hover .ac-img{transform:scale(1.05)}
+.ac-body{padding:20px;display:flex;flex-direction:column;gap:8px}
+.ac-title{font-family:var(--sans);font-size:15px;font-weight:700;line-height:1.4;color:var(--text)}
+.ac-exc{color:var(--muted);font-size:13px;line-height:1.65}
+
+/* Featured article on category pages */
+.cat-featured{display:grid;grid-template-columns:1.3fr 1fr;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin-bottom:60px}
+.cf-img-wrap{position:relative;overflow:hidden}
+.cf-img-wrap .badge{position:absolute;top:16px;left:16px;z-index:2}
+.cf-img{width:100%;height:100%;object-fit:cover;min-height:360px;transition:transform .6s ease}
+.cat-featured:hover .cf-img{transform:scale(1.04)}
+.cf-body{padding:40px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.cf-title{font-family:var(--sans);font-size:clamp(1.2rem,2vw,1.6rem);font-weight:800;line-height:1.3;color:var(--text)}
+.cf-exc{color:var(--muted);font-size:14px;line-height:1.75}
+
+/* =====================================================
+   SPORTS — J-LEAGUE TABLE
+   ===================================================== */
+.jl-section{padding:60px 0}
+.jl-table-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin-top:32px}
+.jl-table{width:100%;border-collapse:collapse}
+.jl-table th{font-family:var(--sans);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);padding:14px 16px;text-align:left;border-bottom:1px solid var(--border);background:rgba(255,255,255,.03)}
+.jl-table td{padding:14px 16px;font-family:var(--sans);font-size:14px;color:var(--text);border-bottom:1px solid rgba(255,255,255,.04)}
+.jl-table tr:last-child td{border-bottom:none}
+.jl-table tr:hover td{background:rgba(37,161,134,.05)}
+.jl-pos{font-weight:800;color:var(--muted);width:32px}
+.jl-name{font-weight:700}
+.jl-pts{font-weight:800;color:var(--teal)}
+.jl-form span{display:inline-block;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700;text-align:center;line-height:20px;margin-left:3px}
+.form-w{background:rgba(37,161,134,.3);color:var(--teal-l)}
+.form-d{background:rgba(240,165,0,.2);color:var(--gold)}
+.form-l{background:rgba(239,68,68,.2);color:#f87171}
+.pos-top{color:var(--teal)!important}
+.pos-rel{color:#f87171!important}
+
+/* =====================================================
+   FOOD — RESTAURANT PICKS
+   ===================================================== */
+.picks-section{padding:0 0 60px}
+.picks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.pick-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rl);padding:28px;display:flex;flex-direction:column;gap:12px;transition:transform var(--t)}
+.pick-card:hover{transform:translateY(-3px)}
+.pick-num{font-family:var(--jp);font-size:32px;font-weight:700;color:var(--teal);line-height:1}
+.pick-name{font-family:var(--sans);font-size:18px;font-weight:800;color:var(--text)}
+.pick-type{font-family:var(--sans);font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.pick-desc{color:var(--muted);font-size:14px;line-height:1.7}
+.pick-info{display:flex;gap:16px;flex-wrap:wrap}
+.pick-info span{font-family:var(--sans);font-size:12px;color:var(--muted)}
+.pick-stars{color:var(--gold);font-size:14px}
+
+/* =====================================================
+   TRAVEL — NEIGHBOURHOOD GUIDES
+   ===================================================== */
+.nb-section{padding:0 0 60px}
+.nb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px}
+.nb-card{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;cursor:pointer;transition:transform var(--t)}
+.nb-card:hover{transform:translateY(-4px)}
+.nb-card-img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.nb-card:hover .nb-card-img{transform:scale(1.08)}
+.nb-card-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,.9) 0%,rgba(13,17,23,.2) 60%,transparent 100%)}
+.nb-card-body{position:absolute;bottom:0;left:0;right:0;padding:20px 16px}
+.nb-card-name{font-family:var(--sans);font-size:16px;font-weight:800;color:#fff;margin-bottom:4px}
+.nb-card-sub{font-family:var(--sans);font-size:12px;color:rgba(255,255,255,.6)}
+
+/* =====================================================
+   ABOUT PAGE
+   ===================================================== */
+.about-hero{padding-top:calc(var(--nav) + 80px);padding-bottom:80px;background:linear-gradient(135deg,#0d1117 0%,#0f2027 50%,#0d1117 100%);position:relative;overflow:hidden}
+.about-hero::before{content:'東京';position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-family:var(--jp);font-size:200px;font-weight:700;color:rgba(37,161,134,.06);pointer-events:none;line-height:1}
+.about-hero-content{max-width:720px;margin:0 auto;text-align:center;padding:0 24px}
+.about-kicker{font-family:var(--sans);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.2em;color:var(--teal);margin-bottom:20px}
+.about-hero-title{font-family:var(--sans);font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:24px}
+.about-hero-text{font-size:17px;color:rgba(255,255,255,.65);line-height:1.8;max-width:600px;margin:0 auto 36px}
+.about-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:48px;padding-top:40px;border-top:1px solid var(--border)}
+.about-stat{text-align:center}
+.about-stat-num{font-family:var(--sans);font-size:2.5rem;font-weight:800;color:var(--teal);line-height:1}
+.about-stat-label{font-family:var(--sans);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:6px}
+.about-covers{padding:80px 0}
+.covers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.cover-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rl);padding:28px 20px;text-align:center;transition:transform var(--t),border-color var(--t)}
+.cover-card:hover{transform:translateY(-4px);border-color:var(--teal)}
+.cover-icon{font-size:32px;margin-bottom:12px}
+.cover-name{font-family:var(--sans);font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px}
+.cover-desc{font-size:13px;color:var(--muted);line-height:1.6}
+.about-team{padding:0 0 80px}
+.author-card{display:grid;grid-template-columns:auto 1fr;gap:40px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rl);padding:40px;max-width:800px;margin:40px auto 0}
+.author-avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--teal-d),var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--jp);font-size:40px;color:#fff;flex-shrink:0}
+.author-info{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.author-name{font-family:var(--sans);font-size:24px;font-weight:800;color:var(--text)}
+.author-role{font-family:var(--sans);font-size:13px;color:var(--teal);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.author-bio{color:var(--muted);font-size:15px;line-height:1.75}
+.author-socials{display:flex;gap:12px;margin-top:4px}
+.soc-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:var(--bg-card2);border:1px solid var(--border);color:var(--muted);transition:all var(--t)}
+.soc-btn:hover{color:var(--teal);border-color:var(--teal)}
+
+/* =====================================================
+   PRIVACY PAGE
+   ===================================================== */
+.priv-page{padding-top:calc(var(--nav) + 60px);padding-bottom:100px}
+.priv-inner{max-width:800px;margin:0 auto;padding:0 24px}
+.priv-header{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.priv-kicker{font-family:var(--sans);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.2em;color:var(--teal);margin-bottom:12px}
+.priv-title{font-family:var(--sans);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:var(--text);margin-bottom:12px}
+.priv-date{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.priv-body h2{font-family:var(--sans);font-size:1.3rem;font-weight:800;color:var(--text);margin:40px 0 16px;padding-left:16px;border-left:3px solid var(--teal)}
+.priv-body p{color:var(--muted);line-height:1.85;margin-bottom:18px;font-size:16px}
+.priv-body ul{list-style:disc;padding-left:24px;margin-bottom:18px}
+.priv-body ul li{color:var(--muted);line-height:1.8;font-size:15px;margin-bottom:8px}
+.priv-body a{color:var(--teal)}
+
+/* =====================================================
+   CONTACT PAGE
+   ===================================================== */
+.contact-page{padding-top:calc(var(--nav) + 60px);padding-bottom:100px}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;max-width:1100px;margin:0 auto;padding:0 24px}
+.contact-info-col{}
+.contact-kicker{font-family:var(--sans);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.2em;color:var(--teal);margin-bottom:12px}
+.contact-title{font-family:var(--sans);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:var(--text);margin-bottom:20px;line-height:1.15}
+.contact-sub{color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:36px}
+.contact-detail{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}
+.contact-detail-icon{width:44px;height:44px;border-radius:10px;background:rgba(37,161,134,.1);border:1px solid rgba(37,161,134,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-detail-text h4{font-family:var(--sans);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.contact-detail-text p{font-family:var(--sans);font-size:15px;color:var(--text)}
+.contact-socials-title{font-family:var(--sans);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);margin:32px 0 16px}
+.contact-socials{display:flex;gap:12px}
+.contact-form-col{}
+.form-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rl);padding:40px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.form-group{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.form-label{font-family:var(--sans);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.form-input,.form-textarea,.form-select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:13px 16px;color:var(--text);font-family:var(--sans);font-size:15px;outline:none;transition:border-color var(--t)}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(255,255,255,.2)}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--teal);background:rgba(37,161,134,.04)}
+.form-textarea{resize:vertical;min-height:140px;line-height:1.6}
+.form-select option{background:#161b22;color:var(--text)}
+.form-submit-wrap{text-align:right}
+.contact-success{background:rgba(37,161,134,.1);border:1px solid var(--teal);border-radius:12px;padding:20px 24px;text-align:center;font-family:var(--sans);color:var(--teal-l);margin-top:16px}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.footer{background:#090d13;border-top:1px solid var(--border);padding:72px 0 0}
+.footer-inner{display:grid;grid-template-columns:1.2fr 1.8fr;gap:64px;max-width:1240px;margin:0 auto;padding:0 24px 64px}
+.footer-logo{display:flex;flex-direction:column;gap:2px;margin-bottom:16px;cursor:pointer}
+.footer-logo .logo-jp{font-size:18px}
+.footer-logo .logo-en{font-size:10px}
+.footer-tag{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:24px}
+.footer-socials{display:flex;gap:12px}
+.soc-link{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:var(--bg-card2);border:1px solid var(--border);color:var(--muted);transition:all var(--t)}
+.soc-link:hover{color:var(--teal);border-color:var(--teal);background:rgba(37,161,134,.1)}
+.footer-nav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.fc-title{font-family:var(--sans);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);margin-bottom:20px}
+.fc ul{display:flex;flex-direction:column;gap:10px}
+.fc ul li span,.fc ul li a{font-family:var(--sans);font-size:14px;color:var(--muted);transition:color var(--t);cursor:pointer}
+.fc ul li span:hover,.fc ul li a:hover{color:var(--teal)}
+.footer-nl-text{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.footer-form{display:flex;gap:8px}
+.footer-form input{flex:1;background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:var(--sans);font-size:13px;outline:none;transition:border-color var(--t)}
+.footer-form input::placeholder{color:var(--muted)}
+.footer-form input:focus{border-color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--border);padding:24px;text-align:center;font-family:var(--sans);font-size:13px;color:var(--muted)}
+
+/* =====================================================
+   BACK TO TOP
+   ===================================================== */
+.btt{position:fixed;bottom:32px;right:32px;z-index:500;width:44px;height:44px;border-radius:12px;background:var(--teal);color:#fff;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,161,134,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity var(--t),transform var(--t)}
+.btt.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.btt:hover{background:var(--teal-l);transform:translateY(-2px)}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+.anim{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.anim.vis{opacity:1;transform:translateY(0)}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media(max-width:1024px){
+  .feat-post{grid-template-columns:1fr}
+  .feat-text{padding:32px}
+  .cat-grid{grid-template-columns:1fr}
+  .travel-grid{grid-template-columns:1fr}
+  .mini-grid{grid-template-columns:repeat(4,1fr)}
+  .recent-grid{grid-template-columns:repeat(2,1fr)}
+  .art-grid{grid-template-columns:repeat(2,1fr)}
+  .covers-grid{grid-template-columns:repeat(2,1fr)}
+  .nb-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-featured{grid-template-columns:1fr}
+  .cf-img{min-height:260px}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .footer-inner{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  :root{--nav:60px}
+  .hero-content{padding:0 24px}
+  .mini-grid{grid-template-columns:repeat(2,1fr)}
+  .recent-grid{grid-template-columns:1fr}
+  .art-grid{grid-template-columns:1fr}
+  .nl-input-wrap{flex-direction:column}
+  .footer-nav-grid{grid-template-columns:1fr 1fr}
+  .nb-grid{grid-template-columns:repeat(2,1fr)}
+  .picks-grid{grid-template-columns:1fr}
+  .covers-grid{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .author-card{grid-template-columns:1fr;text-align:center}
+  .author-socials{justify-content:center}
+  .about-stats{gap:28px}
+  .btt{bottom:20px;right:20px}
+}
+@media(max-width:480px){
+  .hero-cta{flex-direction:column}
+  .footer-nav-grid{grid-template-columns:1fr}
+  .mini-grid{grid-template-columns:1fr}
+  .covers-grid{grid-template-columns:1fr}
+  .nb-grid{grid-template-columns:1fr}
+  .picks-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================================================
+     NAVBAR
+     =================================================== -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="goTo('home')" aria-label="Tokyo Feed Home" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+      <img src="data:image/png;base64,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" alt="Tokyo Feed Logo" style="height: 32px; width: auto; display: block;" />
+      <div style="display: flex; flex-direction: column; line-height: 1;">
+        <span class="logo-jp">東京フィード</span>
+        <span class="logo-en">TOKYO FEED</span>
+      </div>
+    </div>
+    <nav class="nav-links" id="nav-links" role="navigation" aria-label="Main navigation">
+      <span class="nav-link active" data-page="home"    onclick="goTo('home')">Home</span>
+      <span class="nav-link"        data-page="culture" onclick="goTo('culture')">Culture</span>
+      <span class="nav-link"        data-page="sports"  onclick="goTo('sports')">Sports</span>
+      <span class="nav-link"        data-page="food"    onclick="goTo('food')">Food</span>
+      <span class="nav-link"        data-page="travel"  onclick="goTo('travel')">Travel</span>
+      <span class="nav-link"        data-page="about"   onclick="goTo('about')">About</span>
+      <span class="nav-link"        data-page="privacy" onclick="goTo('privacy')">Privacy</span>
+      <span class="nav-link"        data-page="contact" onclick="goTo('contact')">Contact</span>
+    </nav>
+    <div class="nav-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="search-bar" id="search-bar" role="search">
+    <div class="search-bar-inner">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search articles, topics, places…" aria-label="Search"/>
+      <button class="search-close" id="search-close" aria-label="Close search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile overlay & menu -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+  <button class="mobile-close" id="mobile-close" aria-label="Close menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="mobile-logo" onclick="goTo('home');closeMobile()" style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin-bottom: 28px;">
+    <img src="data:image/png;base64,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" alt="Tokyo Feed Logo" style="height: 36px; width: auto; display: block;" />
+    <div style="display: flex; flex-direction: column; line-height: 1;">
+      <span class="logo-jp">東京フィード</span>
+      <span class="logo-en">TOKYO FEED</span>
+    </div>
+  </div>
+  <span class="mobile-link active" data-page="home"    onclick="goTo('home');closeMobile()">Home</span>
+  <span class="mobile-link"        data-page="culture" onclick="goTo('culture');closeMobile()">Culture</span>
+  <span class="mobile-link"        data-page="sports"  onclick="goTo('sports');closeMobile()">Sports</span>
+  <span class="mobile-link"        data-page="food"    onclick="goTo('food');closeMobile()">Food</span>
+  <span class="mobile-link"        data-page="travel"  onclick="goTo('travel');closeMobile()">Travel</span>
+  <span class="mobile-link"        data-page="about"   onclick="goTo('about');closeMobile()">About</span>
+  <span class="mobile-link"        data-page="privacy" onclick="goTo('privacy');closeMobile()">Privacy</span>
+  <span class="mobile-link"        data-page="contact" onclick="goTo('contact');closeMobile()">Contact</span>
+</nav>
+
+<!-- ===================================================
+     PAGE: HOME
+     =================================================== -->
+<div id="page-home" class="page active">
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero section">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1600&q=80" alt="Tokyo cityscape at night" class="hero-img"/>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag-row"><span class="hero-tag">🇯🇵 Straight From Tokyo</span></div>
+      <h1 class="hero-title">
+        <span class="hero-jp">東京フィード</span>
+        <span class="hero-div">—</span> Real Japan, Front Row
+      </h1>
+      <p class="hero-sub">Culture news · J-League · Entertainment · Street Food · Travel</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="document.getElementById('home-latest').scrollIntoView({behavior:'smooth'})">Explore Latest</button>
+        <button class="btn btn-ghost" onclick="goTo('about')">Our Story</button>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true"><span>SCROLL</span><div class="hero-scroll-line"></div></div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-label="Latest news ticker">
+    <span class="ticker-label">LATEST</span>
+    <div class="ticker-wrap">
+      <div class="ticker-track" id="ticker-track">
+        <span>J1 League: Kawasaki Frontale top the table after dramatic comeback ·</span>
+        <span>Cherry blossom season: Ueno Park forecast peaks first week of April ·</span>
+        <span>Tokyo Skytree hits 15-year anniversary with new light show ·</span>
+        <span>Ramen rankings 2026: Ichiran dethrones Ippudo in annual survey ·</span>
+        <span>Anime Expo sells out in record 4 minutes — Tokyo Big Sight ·</span>
+        <span>Harajuku Fashion Week 2026 draws record international crowd ·</span>
+        <span>J1 League: Kawasaki Frontale top the table after dramatic comeback ·</span>
+        <span>Cherry blossom season: Ueno Park forecast peaks first week of April ·</span>
+        <span>Tokyo Skytree hits 15-year anniversary with new light show ·</span>
+        <span>Ramen rankings 2026: Ichiran dethrones Ippudo in annual survey ·</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <section class="feat-section" id="home-latest">
+    <div class="wrap">
+      <div class="sec-header">
+        <h2 class="sec-title"><span class="accent">Featured</span> Story</h2>
+        <span class="see-all" onclick="goTo('culture')">View all →</span>
+      </div>
+      <article class="feat-post anim">
+        <div class="feat-img-wrap">
+          <span class="badge b-culture">Culture</span>
+          <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80" alt="Shibuya crossing at night" class="feat-img" loading="lazy"/>
+        </div>
+        <div class="feat-text">
+          <div class="post-meta"><time datetime="2026-06-13">June 13, 2026</time><span class="dot">·</span><span>8 min read</span></div>
+          <h2 class="feat-title"><span onclick="goTo('culture')">Inside Shibuya's Digital Art Revolution: How Tokyo's Streets Became a Living Canvas</span></h2>
+          <p class="feat-excerpt">From teamLab Planets to the neon-drenched corridors of Harajuku, a new wave of immersive digital art is transforming how Tokyoites experience their own city — and putting Japan back on the global art map.</p>
+          <div class="feat-tags"><span class="post-tag">Art</span><span class="post-tag">Culture</span><span class="post-tag">Shibuya</span></div>
+          <span class="read-more" onclick="goTo('culture')">Read Full Story →</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CATEGORY STRIPS -->
+  <section class="cat-section">
+    <div class="wrap">
+      <div class="cat-grid">
+        <!-- Sports -->
+        <div class="cat-strip anim">
+          <div class="strip-header">
+            <span class="strip-title">⚽ Sports</span>
+            <span class="strip-see-all" onclick="goTo('sports')">All Sports →</span>
+          </div>
+          <article class="strip-main">
+            <div class="strip-main-img-link" onclick="goTo('sports')">
+              <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80" alt="J-League match" class="strip-main-img" loading="lazy"/>
+              <span class="badge b-sports">J-League</span>
+            </div>
+            <div class="post-meta"><time datetime="2026-06-12">June 12, 2026</time><span class="dot">·</span><span>5 min</span></div>
+            <h3 class="strip-main-t"><span onclick="goTo('sports')">Kawasaki Frontale's Comeback Season: The Data Behind the Dominance</span></h3>
+            <p class="strip-main-exc">Three wins from the brink of relegation to top of J1 — how Kawasaki's pressing system is redefining Japanese football.</p>
+            <span class="read-more" onclick="goTo('sports')">Read More →</span>
+          </article>
+          <div class="side-posts">
+            <div class="side-post"><div class="side-meta">Jun 10</div><span class="side-t" onclick="goTo('sports')">Samurai Blue vs South Korea: Player Ratings &amp; Tactical Breakdown</span></div>
+            <div class="side-post"><div class="side-meta">Jun 8</div><span class="side-t" onclick="goTo('sports')">Sumo Summer Basho: Dark Horse Yokozuna Challenger Emerges</span></div>
+            <div class="side-post"><div class="side-meta">Jun 6</div><span class="side-t" onclick="goTo('sports')">Tokyo Olympics Legacy: How the Venues Are Being Used Today</span></div>
+          </div>
+        </div>
+        <!-- Food -->
+        <div class="cat-strip anim">
+          <div class="strip-header">
+            <span class="strip-title">🍜 Food</span>
+            <span class="strip-see-all" onclick="goTo('food')">All Food →</span>
+          </div>
+          <article class="strip-main">
+            <div class="strip-main-img-link" onclick="goTo('food')">
+              <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=700&q=80" alt="Japanese street food" class="strip-main-img" loading="lazy"/>
+              <span class="badge b-food">Street Food</span>
+            </div>
+            <div class="post-meta"><time datetime="2026-06-11">June 11, 2026</time><span class="dot">·</span><span>6 min</span></div>
+            <h3 class="strip-main-t"><span onclick="goTo('food')">Tokyo's 10 Best Street Food Stalls You're Not Eating At — Yet</span></h3>
+            <p class="strip-main-exc">We walked 47 km across night markets, basement izakayas, and hidden yatai alley stalls so you don't have to.</p>
+            <span class="read-more" onclick="goTo('food')">Read More →</span>
+          </article>
+          <div class="side-posts">
+            <div class="side-post"><div class="side-meta">Jun 9</div><span class="side-t" onclick="goTo('food')">Ramen vs Tsukemen: Tokyo Chefs Weigh In on the Great Noodle Debate</span></div>
+            <div class="side-post"><div class="side-meta">Jun 7</div><span class="side-t" onclick="goTo('food')">Omakase on a Budget: 5 Hidden Sushi Counters Under ¥3,000</span></div>
+            <div class="side-post"><div class="side-meta">Jun 5</div><span class="side-t" onclick="goTo('food')">The Wagyu Boom: Why Beef Prices Are Soaring Across Tokyo</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAVEL -->
+  <section class="travel-section">
+    <div class="wrap">
+      <div class="sec-header">
+        <h2 class="sec-title"><span class="accent">Travel</span> Guides</h2>
+        <span class="see-all" onclick="goTo('travel')">View all →</span>
+      </div>
+      <div class="travel-grid">
+        <article class="travel-card anim">
+          <div class="tc-img-link" onclick="goTo('travel')">
+            <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=800&q=80" alt="Japanese temple" class="tc-img" loading="lazy"/>
+          </div>
+          <div class="tc-body">
+            <span class="badge b-travel">Travel</span>
+            <div class="post-meta"><time datetime="2026-06-10">June 10, 2026</time><span class="dot">·</span><span>10 min</span></div>
+            <h3 class="tc-title"><span onclick="goTo('travel')">72 Hours in Tokyo: The Ultimate Insider Itinerary for 2026</span></h3>
+            <p class="tc-exc">Beyond the tourist trails — the shrines, jazz bars, 3am ramen counters, and viewpoints only locals know about.</p>
+            <span class="read-more" onclick="goTo('travel')">Read More →</span>
+          </div>
+        </article>
+        <div class="mini-grid">
+          <div class="mini-card anim"><div class="mini-img-link" onclick="goTo('travel')"><img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=500&q=80" alt="Tokyo" class="mini-img" loading="lazy"/></div><div class="mini-body"><span class="badge b-mini">Day Trip</span><span class="mini-t" onclick="goTo('travel')">Nikko in a Day: Temples, Waterfalls &amp; Perfect Timing</span></div></div>
+          <div class="mini-card anim"><div class="mini-img-link" onclick="goTo('travel')"><img src="https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=500&q=80" alt="Festival" class="mini-img" loading="lazy"/></div><div class="mini-body"><span class="badge b-mini">Neighbourhood</span><span class="mini-t" onclick="goTo('travel')">Shimokitazawa: Tokyo's Bohemian Soul Revealed</span></div></div>
+          <div class="mini-card anim"><div class="mini-img-link" onclick="goTo('travel')"><img src="https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=500&q=80" alt="Tokyo viewpoint" class="mini-img" loading="lazy"/></div><div class="mini-body"><span class="badge b-mini">Guide</span><span class="mini-t" onclick="goTo('travel')">Best Viewpoints in Tokyo: Free &amp; Paid, Ranked</span></div></div>
+          <div class="mini-card anim"><div class="mini-img-link" onclick="goTo('travel')"><img src="https://images.unsplash.com/photo-1510804600867-d879cc3a2e63?auto=format&fit=crop&w=500&q=80" alt="Hakone" class="mini-img" loading="lazy"/></div><div class="mini-body"><span class="badge b-mini">Weekend</span><span class="mini-t" onclick="goTo('travel')">Hakone Weekend: Onsens, Ryokans &amp; Mount Fuji Views</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="nl-section">
+    <div class="nl-bg"></div>
+    <div class="nl-content">
+      <div class="nl-icon">東京</div>
+      <h2 class="nl-title">Never Miss a Beat from Tokyo</h2>
+      <p class="nl-sub">Weekly drops of the best stories — culture, sports, food, and travel. No spam, ever.</p>
+      <form class="nl-form" id="nl-form" novalidate>
+        <div class="nl-input-wrap">
+          <input type="email" id="nl-email" placeholder="Your email address" aria-label="Email address" required/>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </div>
+      </form>
+      <p class="nl-privacy">By subscribing you agree to our <span onclick="goTo('privacy')">Privacy Policy</span>.</p>
+      <div class="nl-success hidden" id="nl-success">🎉 You're in! Welcome to the Tokyo Feed community.</div>
+    </div>
+  </section>
+
+  <!-- RECENT POSTS -->
+  <section class="recent-section">
+    <div class="wrap">
+      <div class="sec-header"><h2 class="sec-title"><span class="accent">Recent</span> Posts</h2></div>
+      <div class="recent-grid">
+        <article class="rc anim"><div class="rc-img-link" onclick="goTo('culture')"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=600&q=80" alt="Shibuya" class="rc-img" loading="lazy"/></div><div class="rc-body"><span class="badge b-culture">Culture</span><h3 class="rc-title"><span onclick="goTo('culture')">Inside Shibuya's Digital Art Revolution</span></h3><p class="rc-exc">How Tokyo's streets became a living canvas for immersive art experiences.</p><div class="post-meta"><time>June 13, 2026</time><span class="dot">·</span><span>8 min</span></div></div></article>
+        <article class="rc anim"><div class="rc-img-link" onclick="goTo('sports')"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="J-League" class="rc-img" loading="lazy"/></div><div class="rc-body"><span class="badge b-sports">Sports</span><h3 class="rc-title"><span onclick="goTo('sports')">Kawasaki Frontale's Comeback Season</span></h3><p class="rc-exc">The data behind the dominance of J1 League's most tactical side.</p><div class="post-meta"><time>June 12, 2026</time><span class="dot">·</span><span>5 min</span></div></div></article>
+        <article class="rc anim"><div class="rc-img-link" onclick="goTo('food')"><img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=600&q=80" alt="Street food" class="rc-img" loading="lazy"/></div><div class="rc-body"><span class="badge b-food">Food</span><h3 class="rc-title"><span onclick="goTo('food')">Tokyo's 10 Best Street Food Stalls</span></h3><p class="rc-exc">Night markets, hidden yatai stalls, and basement izakayas ranked.</p><div class="post-meta"><time>June 11, 2026</time><span class="dot">·</span><span>6 min</span></div></div></article>
+        <article class="rc anim"><div class="rc-img-link" onclick="goTo('travel')"><img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=600&q=80" alt="Temple" class="rc-img" loading="lazy"/></div><div class="rc-body"><span class="badge b-travel">Travel</span><h3 class="rc-title"><span onclick="goTo('travel')">72 Hours in Tokyo: Insider Itinerary 2026</span></h3><p class="rc-exc">Beyond the tourist trails — viewpoints, jazz bars, and 3am ramen counters.</p><div class="post-meta"><time>June 10, 2026</time><span class="dot">·</span><span>10 min</span></div></div></article>
+        <article class="rc anim"><div class="rc-img-link" onclick="goTo('culture')"><img src="https://images.unsplash.com/photo-1538115081112-32c7d8401807?auto=format&fit=crop&w=600&q=80" alt="Harajuku" class="rc-img" loading="lazy"/></div><div class="rc-body"><span class="badge b-culture">Culture</span><h3 class="rc-title"><span onclick="goTo('culture')">Harajuku 2026: Fashion Week's Wildest Street Looks</span></h3><p class="rc-exc">Decora, techwear, and vintage revival defining Tokyo fashion this season.</p><div class="post-meta"><time>June 9, 2026</time><span class="dot">·</span><span>4 min</span></div></div></article>
+        <article class="rc anim"><div class="rc-img-link" onclick="goTo('sports')"><img src="https://images.unsplash.com/photo-1576502200916-3808e07386a5?auto=format&fit=crop&w=600&q=80" alt="Sumo" class="rc-img" loading="lazy"/></div><div class="rc-body"><span class="badge b-sports">Sports</span><h3 class="rc-title"><span onclick="goTo('sports')">Sumo Summer Basho: The Challengers to Watch</span></h3><p class="rc-exc">Four rikishi are threatening the dominance of the current Yokozuna.</p><div class="post-meta"><time>June 8, 2026</time><span class="dot">·</span><span>7 min</span></div></div></article>
+      </div>
+      <div class="load-more-wrap"><button class="btn btn-outline" id="load-more-btn">Load More Articles</button></div>
+    </div>
+  </section>
+</div><!-- /page-home -->
+
+<!-- ===================================================
+     PAGE: CULTURE
+     =================================================== -->
+<div id="page-culture" class="page">
+  <div class="cat-hero">
+    <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=1400&q=80" alt="Shibuya" class="cat-hero-img" loading="lazy"/>
+    <div class="cat-hero-ov"></div>
+    <div class="cat-hero-content">
+      <p class="cat-hero-tag">Tokyo Feed / Culture</p>
+      <h1 class="cat-hero-title">Culture &amp; Arts</h1>
+      <p class="cat-hero-sub">Fashion, music, digital art, cinema, and the traditions shaping modern Japanese identity.</p>
+    </div>
+  </div>
+
+  <div class="art-section">
+    <div class="wrap">
+      <!-- Featured -->
+      <article class="cat-featured anim">
+        <div class="cf-img-wrap">
+          <span class="badge b-culture">Featured</span>
+          <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80" alt="Shibuya" class="cf-img" loading="lazy"/>
+        </div>
+        <div class="cf-body">
+          <div class="post-meta"><time datetime="2026-06-13">June 13, 2026</time><span class="dot">·</span><span>8 min read</span></div>
+          <h2 class="cf-title">Inside Shibuya's Digital Art Revolution: How Tokyo's Streets Became a Living Canvas</h2>
+          <p class="cf-exc">From teamLab Planets to the neon corridors of Harajuku, a new wave of immersive digital art is transforming how Tokyoites — and the world — experience culture. We went inside the movement and spoke to the creators redefining what art means in 2026.</p>
+          <div class="feat-tags" style="margin-top:4px"><span class="post-tag">Art</span><span class="post-tag">Digital</span><span class="post-tag">Shibuya</span></div>
+          <span class="read-more">Read Full Story →</span>
+        </div>
+      </article>
+
+      <!-- Article Grid -->
+      <div class="sec-header" style="margin-top:20px"><h2 class="sec-title">All Culture</h2></div>
+      <div class="art-grid">
+        <article class="art-card anim">
+          <div class="ac-img-wrap"><span class="badge b-culture">Fashion</span><img src="https://images.unsplash.com/photo-1538115081112-32c7d8401807?auto=format&fit=crop&w=600&q=80" alt="Harajuku" class="ac-img" loading="lazy"/></div>
+          <div class="ac-body"><div class="post-meta"><time>June 9, 2026</time><span class="dot">·</span><span>4 min</span></div><h3 class="ac-title">Harajuku 2026: Fashion Week's Wildest Street Looks</h3><p class="ac-exc">Decora, techwear, and Showa-era vintage revival — the four micro-trends defining Tokyo's most eclectic neighbourhood this season.</p><span class="read-more">Read More →</span></div>
+        </article>
+        <article class="art-card anim">
+          <div class="ac-img-wrap"><span class="badge b-culture">Music</span><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Music" class="ac-img" loading="lazy"/></div>
+          <div class="ac-body"><div class="post-meta"><time>June 7, 2026</time><span class="dot">·</span><span>5 min</span></div><h3 class="ac-title">City Pop Revival: How 1980s Tokyo Sound Is Conquering the World Again</h3><p class="ac-exc">From Mariya Takeuchi to Yutaka Ozaki — how Japanese city pop became a global streaming phenomenon and what Tokyo's new artists are doing with the legacy.</p><span class="read-more">Read More →</span></div>
+        </article>
+        <article class="art-card anim">
+          <div class="ac-img-wrap"><span class="badge b-culture">Art</span><img src="https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=600&q=80" alt="Art" class="ac-img" loading="lazy"/></div>
+          <div class="ac-body"><div class="post-meta"><time>June 5, 2026</time><span class="dot">·</span><span>6 min</span></div><h3 class="ac-title">teamLab's New Borderless Installation: What to Expect &amp; How to Book</h3><p class="ac-exc">The world-famous digital art collective has opened its newest permanent space in Azabudai Hills. We got an early preview — here's everything you need to know before you go.</p><span class="read-more">Read More →</span></div>
+        </article>
+        <article class="art-card anim">
+          <div class="ac-img-wrap"><span class="badge b-culture">Cinema</span><img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=600&q=80" alt="Cinema" class="ac-img" loading="lazy"/></div>
+          <div class="ac-body"><div class="post-meta"><time>June 3, 2026</time><span class="dot">·</span><span>7 min</span></div><h3 class="ac-title">Japanese Cinema's Global Moment: Five Directors You Need to Know in 2026</h3><p class="ac-exc">Following Ryusuke Hamaguchi's Academy Award success, a new generation of Japanese filmmakers is storming international festivals. Here are the names to watch.</p><span class="read-more">Read More →</span></div>
+        </article>
+        <article class="art-card anim">
+          <div class="ac-img-wrap"><span class="badge b-culture">Tradition</span><img src="https://images.unsplash.com/photo-1522383225-64e1f6e8a7d2?auto=format&fit=crop&w=600&q=80" alt="Cherry blossom" class="ac-img" loading="lazy"/></div>
+          <div class="ac-body"><div class="post-meta"><time>June 1, 2026</time><span class="dot">·</span><span>5 min</span></div><h3 class="ac-title">Matsuri Season 2026: Your Complete Guide to Tokyo's Summer Festivals</h3><p class="ac-exc">From Awa Odori in August to Sumida River fireworks in July — the ultimate calendar of Japan's summer festival season with tips on where to stand, what to eat, and what to wear.</p><span class="read-more">Read More →</span></div>
+        </article>
+        <article class="art-card anim">
+          <div class="ac-img-wrap"><span class="badge b-culture">Pop Culture</span><img src="https://images.unsplash.com/photo-1602928298849-325cec8771b4?auto=format&fit=crop&w=600&q=80" alt="Pop culture" class="ac-img" loading="lazy"/></div>
+          <div class="ac-body"><div class="post-meta"><time>May 30, 2026</time><span class="dot">·</span><span>9 min</span></div><h3 class="ac-title">J-Pop vs K-Pop: The Cultural Battle for Asia's Music Crown</h3><p class="ac-exc">K-Pop dominates global charts, but Japan's music industry is quietly building something different — and far more interesting. We talk to both sides of the divide.</p><span class="read-more">Read More →</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-culture -->
+
+<!-- ===================================================
+     PAGE: SPORTS
+     =================================================== -->
+<div id="page-sports" class="page">
+  <div class="cat-hero">
+    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1400&q=80" alt="Football match" class="cat-hero-img" loading="lazy"/>
+    <div class="cat-hero-ov"></div>
+    <div class="cat-hero-content">
+      <p class="cat-hero-tag">Tokyo Feed / Sports</p>
+      <h1 class="cat-hero-title">Sports &amp; J-League</h1>
+      <p class="cat-hero-sub">Live analysis, match reports, sumo, baseball, rugby, and everything moving in Japanese sport.</p>
+    </div>
+  </div>
+
+  <div class="art-section">
+    <div class="wrap">
+      <!-- Featured -->
+      <article class="cat-featured anim">
+        <div class="cf-img-wrap">
+          <span class="badge b-sports">Featured</span>
+          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80" alt="Football" class="cf-img" loading="lazy"/>
+        </div>
+        <div class="cf-body">
+          <div class="post-meta"><time datetime="2026-06-12">June 12, 2026</time><span class="dot">·</span><span>5 min read</span></div>
+          <h2 class="cf-title">Kawasaki Frontale's Comeback Season: The Data Behind the Dominance</h2>
+          <p class="cf-exc">Three wins from the brink of relegation to top of J1 — how Frontale's high-press tactical system, masterminded by coach Kanazaki, is redefining what Japanese football can look like. We break down the heat maps, pressing stats, and the midfield duo that's changed everything.</p>
+          <div class="feat-tags" style="margin-top:4px"><span class="post-tag">J-League</span><span class="post-tag">Tactics</span><span class="post-tag">Kawasaki</span></div>
+          <span class="read-more">Read Full Analysis →</span>
+        </div>
+      </article>
+
+      <!-- J-League Table -->
+      <div class="jl-section anim">
+        <div class="sec-header"><h2 class="sec-title">⚽ J1 League <span class="accent">Standings</span></h2><span style="font-family:var(--sans);font-size:13px;color:var(--muted)">Matchday 17 · 2026</span></div>
+        <div class="jl-table-wrap">
+          <table class="jl-table">
+            <thead><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th><th>Form</th></tr></thead>
+            <tbody>
+              <tr><td class="jl-pos pos-top">1</td><td class="jl-name">Kawasaki Frontale</td><td>17</td><td>12</td><td>3</td><td>2</td><td>+18</td><td class="jl-pts">39</td><td class="jl-form"><span class="form-w">W</span><span class="form-w">W</span><span class="form-w">W</span><span class="form-d">D</span><span class="form-w">W</span></td></tr>
+              <tr><td class="jl-pos pos-top">2</td><td class="jl-name">Vissel Kobe</td><td>17</td><td>11</td><td>3</td><td>3</td><td>+14</td><td class="jl-pts">36</td><td class="jl-form"><span class="form-w">W</span><span class="form-d">D</span><span class="form-w">W</span><span class="form-w">W</span><span class="form-l">L</span></td></tr>
+              <tr><td class="jl-pos pos-top">3</td><td class="jl-name">Gamba Osaka</td><td>17</td><td>10</td><td>4</td><td>3</td><td>+9</td><td class="jl-pts">34</td><td class="jl-form"><span class="form-d">D</span><span class="form-w">W</span><span class="form-w">W</span><span class="form-d">D</span><span class="form-w">W</span></td></tr>
+              <tr><td class="jl-pos">4</td><td class="jl-name">Urawa Red Diamonds</td><td>17</td><td>9</td><td>4</td><td>4</td><td>+7</td><td class="jl-pts">31</td><td class="jl-form"><span class="form-w">W</span><span class="form-l">L</span><span class="form-w">W</span><span class="form-w">W</span><span class="form-d">D</span></td></tr>
+              <tr><td class="jl-pos">5</td><td class="jl-name">Yokohama F. Marinos</td><td>17</td><td>8</td><td>5</td><td>4</td><td>+5</td><td class="jl-pts">29</td><td class="jl-form"><span class="form-d">D</span><span class="form-d">D</span><span class="form-w">W</span><span class="form-l">L</span><span class="form-w">W</span></td></tr>
+              <tr><td class="jl-pos">6</td><td class="jl-name">Cerezo Osaka</td><td>17</td><td>7</td><td>5</td><td>5</td><td>+2</td><td class="jl-pts">26</td><td class="jl-form"><span class="form-l">L</span><span class="form-w">W</span><span class="form-d">D</span><span class="form-w">W</span><span class="form-l">L</span></td></tr>
+              <tr><td class="jl-pos pos-rel">17</td><td class="jl-name">Shonan Bellmare</td><td>17</td><td>3</td><td>2</td><td>12</td><td>-15</td><td class="jl-pts" style="color:#f87171">11</td><td class="jl-form"><span class="form-l">L</span><span class="form-l">L</span><span class="form-l">L</span><span class="form-d">D</span><span class="form-l">L</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Articles -->
+      <div class="sec-header"><h2 class="sec-title">All Sports</h2></div>
+      <div class="art-grid">
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-sports">Samurai Blue</span><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&q=80" alt="Soccer" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 10, 2026</time><span class="dot">·</span><span>6 min</span></div><h3 class="ac-title">Samurai Blue vs South Korea: Player Ratings &amp; Full Tactical Breakdown</h3><p class="ac-exc">Japan won 2-1 in a tense East Asian qualifier. We rate every player and dissect Moriyasu's surprise 3-4-3 formation that changed the game.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-sports">Sumo</span><img src="https://images.unsplash.com/photo-1576502200916-3808e07386a5?auto=format&fit=crop&w=600&q=80" alt="Sumo" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 8, 2026</time><span class="dot">·</span><span>5 min</span></div><h3 class="ac-title">Sumo Summer Basho Preview: The Dark Horse Yokozuna Challenger You Haven't Heard Of</h3><p class="ac-exc">Mongolian-born Ōshio has posted 12 wins in the spring basho and is eyeing the highest rank. We profile the wrestler threatening to shake up the pecking order.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-sports">Baseball</span><img src="https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=600&q=80" alt="Baseball" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 6, 2026</time><span class="dot">·</span><span>4 min</span></div><h3 class="ac-title">Tokyo Giants 2026 Season Preview: Can They Challenge Orix's Dynasty?</h3><p class="ac-exc">With three high-profile MLB returnees in the lineup, the Yomiuri Giants are favourites to end their seven-year title drought. Our scouts analyse each signing.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-sports">Legacy</span><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" alt="Olympics" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 4, 2026</time><span class="dot">·</span><span>7 min</span></div><h3 class="ac-title">Tokyo 2020 Olympics Legacy: How the Venues Are Being Used Five Years On</h3><p class="ac-exc">The Aquatics Centre hosts international competitions, the Velodrome has a waiting list, and the Olympic Village is now a thriving neighbourhood. We visited all 13 venues.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-sports">Rugby</span><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80" alt="Rugby" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 2, 2026</time><span class="dot">·</span><span>5 min</span></div><h3 class="ac-title">Japan Rugby: Why the Brave Blossoms Are Quietly Becoming a World Force</h3><p class="ac-exc">Back-to-back wins over Australia and Scotland have changed the conversation. Japan's domestic league is producing world-class forwards — and the world is taking notice.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-sports">MMA</span><img src="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?auto=format&fit=crop&w=600&q=80" alt="MMA" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>May 31, 2026</time><span class="dot">·</span><span>6 min</span></div><h3 class="ac-title">Japan's MMA Rising Stars: Five Fighters Who Could Be UFC Champions</h3><p class="ac-exc">The Rizin FF promotion has been a pipeline for global talent. We profile five Japanese fighters currently training in Tokyo who have UFC scouts watching their every bout.</p><span class="read-more">Read More →</span></div></article>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-sports -->
+
+<!-- ===================================================
+     PAGE: FOOD
+     =================================================== -->
+<div id="page-food" class="page">
+  <div class="cat-hero">
+    <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=1400&q=80" alt="Japanese food" class="cat-hero-img" loading="lazy"/>
+    <div class="cat-hero-ov"></div>
+    <div class="cat-hero-content">
+      <p class="cat-hero-tag">Tokyo Feed / Food</p>
+      <h1 class="cat-hero-title">Tokyo Food Guide</h1>
+      <p class="cat-hero-sub">Street food, ramen rankings, sushi secrets, izakaya guides — eating Tokyo, one bowl at a time.</p>
+    </div>
+  </div>
+
+  <div class="art-section">
+    <div class="wrap">
+      <!-- Featured -->
+      <article class="cat-featured anim">
+        <div class="cf-img-wrap">
+          <span class="badge b-food">Featured</span>
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Street food" class="cf-img" loading="lazy"/>
+        </div>
+        <div class="cf-body">
+          <div class="post-meta"><time datetime="2026-06-11">June 11, 2026</time><span class="dot">·</span><span>6 min read</span></div>
+          <h2 class="cf-title">Tokyo's 10 Best Street Food Stalls You're Not Eating At — Yet</h2>
+          <p class="cf-exc">We walked 47 kilometres across the city's night markets, basement izakayas, and hidden yatai alley stalls so you don't have to. The result? A definitive, no-compromise list of the ten spots every serious eater needs on their radar in 2026.</p>
+          <div class="feat-tags" style="margin-top:4px"><span class="post-tag">Street Food</span><span class="post-tag">Yatai</span><span class="post-tag">Tokyo</span></div>
+          <span class="read-more">Read Full Guide →</span>
+        </div>
+      </article>
+
+      <!-- Editor's Top Picks -->
+      <div class="picks-section anim">
+        <div class="sec-header"><h2 class="sec-title">🏆 Editor's <span class="accent">Top Picks</span></h2><span style="font-family:var(--sans);font-size:13px;color:var(--muted)">Updated June 2026</span></div>
+        <div class="picks-grid">
+          <div class="pick-card"><div class="pick-num">01</div><div class="pick-stars">★★★★★</div><div class="pick-name">Fuunji</div><div class="pick-type">Tsukemen · Shinjuku</div><p class="pick-desc">The undisputed king of tsukemen. The rich, chicken-fish broth is perfected over 18 hours. Arrive 30 minutes before opening — or don't bother.</p><div class="pick-info"><span>📍 Shinjuku</span><span>¥900–¥1,400</span><span>Tue–Sun</span></div></div>
+          <div class="pick-card"><div class="pick-num">02</div><div class="pick-stars">★★★★★</div><div class="pick-name">Sushi Saito</div><div class="pick-type">Omakase Sushi · Toranomon</div><p class="pick-desc">Three Michelin stars and a 6-month waiting list. The closest thing to transcendence that involves fish and rice. Worth every effort to secure a seat.</p><div class="pick-info"><span>📍 Toranomon</span><span>¥30,000+</span><span>Reservation only</span></div></div>
+          <div class="pick-card"><div class="pick-num">03</div><div class="pick-stars">★★★★☆</div><div class="pick-name">Ueno Yabu Soba</div><div class="pick-type">Soba · Ueno</div><p class="pick-desc">Since 1892. The hand-cut Edo-style soba here is probably the best single plate of noodles you'll eat in Japan. Perfect for lunch, cash only.</p><div class="pick-info"><span>📍 Ueno</span><span>¥700–¥1,800</span><span>Wed–Mon</span></div></div>
+        </div>
+      </div>
+
+      <!-- Articles -->
+      <div class="sec-header"><h2 class="sec-title">All Food Stories</h2></div>
+      <div class="art-grid">
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-food">Ramen</span><img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=600&q=80" alt="Ramen" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 9, 2026</time><span class="dot">·</span><span>5 min</span></div><h3 class="ac-title">Ramen vs Tsukemen: Tokyo Chefs Weigh In on the Great Noodle Debate</h3><p class="ac-exc">We put the question to 12 of Tokyo's most celebrated ramen masters: is dipping-style tsukemen overtaking classic ramen as the city's definitive noodle dish?</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-food">Sushi</span><img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=600&q=80" alt="Sushi" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 7, 2026</time><span class="dot">·</span><span>4 min</span></div><h3 class="ac-title">Omakase on a Budget: 5 Hidden Sushi Counters Under ¥3,000</h3><p class="ac-exc">Great sushi doesn't have to cost a month's rent. We found five Tokyo counters where the chef decides your meal — and your wallet survives the evening.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-food">Trend</span><img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=600&q=80" alt="Wagyu" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 5, 2026</time><span class="dot">·</span><span>6 min</span></div><h3 class="ac-title">The Wagyu Boom: Why Premium Beef Prices Are Soaring Across Tokyo</h3><p class="ac-exc">A perfect storm of export demand, feed costs, and post-pandemic appetite has pushed A5 wagyu to record prices. We investigate who's winning, who's losing, and whether it's still worth it.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-food">Seasonal</span><img src="https://images.unsplash.com/photo-1598449426314-8b02525e8733?auto=format&fit=crop&w=600&q=80" alt="Seasonal food" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 3, 2026</time><span class="dot">·</span><span>5 min</span></div><h3 class="ac-title">Summer in Tokyo: The Seasonal Foods You Must Try Before September</h3><p class="ac-exc">Edamame, hiyashi chuka, kakigori, unagi — summer eating in Tokyo is its own art form. Our seasonal guide to the must-eat foods of July and August, with the best spots for each.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-food">Izakaya</span><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Izakaya" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 1, 2026</time><span class="dot">·</span><span>7 min</span></div><h3 class="ac-title">The Best Izakayas in Shinjuku: Golden Gai to East Exit, Ranked</h3><p class="ac-exc">Golden Gai's six-seaters, the standing bars of Omoide Yokocho, and the hidden gems on the east side — a neighbourhood-by-neighbourhood guide to Tokyo's greatest drinking district.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-food">Fine Dining</span><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Fine dining" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>May 30, 2026</time><span class="dot">·</span><span>8 min</span></div><h3 class="ac-title">Michelin Guide Tokyo 2026: The New Stars and Biggest Surprises</h3><p class="ac-exc">Tokyo retains more Michelin stars than any city on earth. The 2026 guide brought three new three-star restaurants and some controversial demotions. Here's what changed and why it matters.</p><span class="read-more">Read More →</span></div></article>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-food -->
+
+<!-- ===================================================
+     PAGE: TRAVEL
+     =================================================== -->
+<div id="page-travel" class="page">
+  <div class="cat-hero">
+    <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=1400&q=80" alt="Japanese temple" class="cat-hero-img" loading="lazy"/>
+    <div class="cat-hero-ov"></div>
+    <div class="cat-hero-content">
+      <p class="cat-hero-tag">Tokyo Feed / Travel</p>
+      <h1 class="cat-hero-title">Travel &amp; Guides</h1>
+      <p class="cat-hero-sub">Insider itineraries, neighbourhood guides, day trips, and everything you need to move through Japan with confidence.</p>
+    </div>
+  </div>
+
+  <div class="art-section">
+    <div class="wrap">
+      <!-- Featured -->
+      <article class="cat-featured anim">
+        <div class="cf-img-wrap">
+          <span class="badge b-travel">Featured</span>
+          <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80" alt="Tokyo" class="cf-img" loading="lazy"/>
+        </div>
+        <div class="cf-body">
+          <div class="post-meta"><time datetime="2026-06-10">June 10, 2026</time><span class="dot">·</span><span>10 min read</span></div>
+          <h2 class="cf-title">72 Hours in Tokyo: The Ultimate Insider Itinerary for 2026</h2>
+          <p class="cf-exc">Beyond the tourist trails — the shrines, jazz bars, 3am ramen counters, and secret viewpoints only locals know about. Day-by-day itinerary, transport tips, and the one thing you must not miss on each day.</p>
+          <div class="feat-tags" style="margin-top:4px"><span class="post-tag">Itinerary</span><span class="post-tag">72 Hours</span><span class="post-tag">Insider</span></div>
+          <span class="read-more">Read Full Itinerary →</span>
+        </div>
+      </article>
+
+      <!-- Neighbourhood Guides -->
+      <div class="nb-section anim">
+        <div class="sec-header"><h2 class="sec-title">🗺 Neighbourhood <span class="accent">Guides</span></h2></div>
+        <div class="nb-grid">
+          <div class="nb-card"><img src="https://images.unsplash.com/photo-1538115081112-32c7d8401807?auto=format&fit=crop&w=400&q=80" alt="Harajuku" class="nb-card-img" loading="lazy"/><div class="nb-card-ov"></div><div class="nb-card-body"><div class="nb-card-name">Harajuku</div><div class="nb-card-sub">Fashion &amp; Youth Culture</div></div></div>
+          <div class="nb-card"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=400&q=80" alt="Shibuya" class="nb-card-img" loading="lazy"/><div class="nb-card-ov"></div><div class="nb-card-body"><div class="nb-card-name">Shibuya</div><div class="nb-card-sub">Urban Energy &amp; Nightlife</div></div></div>
+          <div class="nb-card"><img src="https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=400&q=80" alt="Asakusa" class="nb-card-img" loading="lazy"/><div class="nb-card-ov"></div><div class="nb-card-body"><div class="nb-card-name">Asakusa</div><div class="nb-card-sub">Old Tokyo &amp; Senso-ji</div></div></div>
+          <div class="nb-card"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=80" alt="Shinjuku" class="nb-card-img" loading="lazy"/><div class="nb-card-ov"></div><div class="nb-card-body"><div class="nb-card-name">Shinjuku</div><div class="nb-card-sub">Golden Gai &amp; Kabukicho</div></div></div>
+        </div>
+      </div>
+
+      <!-- Articles -->
+      <div class="sec-header"><h2 class="sec-title">All Travel Guides</h2></div>
+      <div class="art-grid">
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-travel">Day Trip</span><img src="https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=600&q=80" alt="Nikko" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 8, 2026</time><span class="dot">·</span><span>8 min</span></div><h3 class="ac-title">Nikko in a Day: UNESCO Temples, Kegon Waterfalls &amp; the Perfect Shinkansen Schedule</h3><p class="ac-exc">Two hours from Tokyo, Nikko rewards the early riser. Our minute-by-minute guide covers the Tosho-gu Shrine, the lacquer bridge, and where to eat nikko yuba before the tour groups arrive.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-travel">Neighbourhood</span><img src="https://images.unsplash.com/photo-1602928298849-325cec8771b4?auto=format&fit=crop&w=600&q=80" alt="Shimokitazawa" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 6, 2026</time><span class="dot">·</span><span>6 min</span></div><h3 class="ac-title">Shimokitazawa: A Complete Guide to Tokyo's Most Creative Neighbourhood</h3><p class="ac-exc">Vintage shops, live jazz venues, indie theatres, and the best coffee in South Tokyo — Shimokitazawa has quietly become one of the most interesting square kilometres in Asia.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-travel">Viewpoints</span><img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=80" alt="Tokyo" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 4, 2026</time><span class="dot">·</span><span>5 min</span></div><h3 class="ac-title">Best Viewpoints in Tokyo 2026: Free, Paid, and Secret Rooftops Ranked</h3><p class="ac-exc">From the free Tokyo Metropolitan Government Building observatory to the secret rooftop bar in Ginza — fifteen perspectives on the city, ranked for view, access, and crowd levels.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-travel">Weekend</span><img src="https://images.unsplash.com/photo-1510804600867-d879cc3a2e63?auto=format&fit=crop&w=600&q=80" alt="Hakone" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>June 2, 2026</time><span class="dot">·</span><span>9 min</span></div><h3 class="ac-title">Hakone Weekend: Onsens, Ryokans, Fuji Views, and the Romancecar Train</h3><p class="ac-exc">Just 90 minutes from Shinjuku, Hakone offers a complete change of pace. We review three ryokans, test the open-air museum, and find the best spot to photograph Fuji across the lake.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-travel">Budget</span><img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=600&q=80" alt="Budget Tokyo" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>May 31, 2026</time><span class="dot">·</span><span>7 min</span></div><h3 class="ac-title">Tokyo on ¥8,000 a Day: The Serious Budget Travel Guide for 2026</h3><p class="ac-exc">Capsule hotels, 100-yen shops, convenience store meals, and free museum days — Tokyo is surprisingly affordable if you know where to look. Our complete budget breakdown proves it.</p><span class="read-more">Read More →</span></div></article>
+        <article class="art-card anim"><div class="ac-img-wrap"><span class="badge b-travel">Sports Tourism</span><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="J-League" class="ac-img" loading="lazy"/></div><div class="ac-body"><div class="post-meta"><time>May 29, 2026</time><span class="dot">·</span><span>6 min</span></div><h3 class="ac-title">How to Attend a J-League Match: Tickets, Transport, Fan Culture &amp; What to Bring</h3><p class="ac-exc">The J-League experience is unlike any sporting event in the world — organised chaos, incredible food, and fan sections that put the Premier League to shame. Here's everything you need to know.</p><span class="read-more">Read More →</span></div></article>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-travel -->
+
+<!-- ===================================================
+     PAGE: ABOUT
+     =================================================== -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="about-hero-content">
+      <p class="about-kicker">About Tokyo Feed</p>
+      <h1 class="about-hero-title">We Bring You Real Japan — No Filter, No Language Barrier</h1>
+      <p class="about-hero-text">東京フィード was built on a simple idea: the most interesting things happening in Japan rarely make it into English-language media. We fix that. From J-League tactics to ramen rankings, festival guides to fashion weeks — we cover Tokyo with the depth it deserves, in the language the world reads.</p>
+      <div class="hero-cta"><button class="btn btn-primary" onclick="goTo('contact')">Get In Touch</button><button class="btn btn-ghost" onclick="goTo('home');setTimeout(()=>document.getElementById('home-latest').scrollIntoView({behavior:'smooth'}),200)">Read Our Stories</button></div>
+      <div class="about-stats">
+        <div class="about-stat"><div class="about-stat-num">250+</div><div class="about-stat-label">Articles Published</div></div>
+        <div class="about-stat"><div class="about-stat-num">40K</div><div class="about-stat-label">Monthly Readers</div></div>
+        <div class="about-stat"><div class="about-stat-num">8</div><div class="about-stat-label">Categories Covered</div></div>
+        <div class="about-stat"><div class="about-stat-num">2024</div><div class="about-stat-label">Founded</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-covers">
+    <div class="wrap">
+      <div class="sec-header"><h2 class="sec-title">What We <span class="accent">Cover</span></h2></div>
+      <div class="covers-grid">
+        <div class="cover-card"><div class="cover-icon">🎨</div><div class="cover-name">Culture &amp; Arts</div><p class="cover-desc">Digital art, fashion, cinema, music, and the traditions shaping modern Japan's identity — from teamLab to Harajuku street style.</p></div>
+        <div class="cover-card"><div class="cover-icon">⚽</div><div class="cover-name">Sports</div><p class="cover-desc">J-League deep dives, Samurai Blue analysis, sumo previews, baseball season coverage, and every sport Japan does at a world-class level.</p></div>
+        <div class="cover-card"><div class="cover-icon">🍜</div><div class="cover-name">Food</div><p class="cover-desc">Street food stalls, ramen rankings, sushi guides, izakaya reviews, and seasonal eating — because Tokyo's food scene is the world's best, full stop.</p></div>
+        <div class="cover-card"><div class="cover-icon">✈️</div><div class="cover-name">Travel</div><p class="cover-desc">Insider itineraries, neighbourhood guides, day trip logistics, budget breakdowns, and the viewpoints, bars, and restaurants that don't make it into guidebooks.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-team">
+    <div class="wrap">
+      <div class="sec-header"><h2 class="sec-title">Behind the <span class="accent">Feed</span></h2></div>
+      <div class="author-card anim">
+        <div class="author-avatar">東</div>
+        <div class="author-info">
+          <div class="author-name">Dev Ops</div>
+          <div class="author-role">Founder &amp; Editor</div>
+          <p class="author-bio">Based between Tokyo and London, Dev has spent a decade navigating Japan's culture, sport, and food scenes — learning enough Japanese to order confidently and enough English to translate the chaos for the rest of the world. Tokyo Feed is his attempt to bridge that gap permanently.</p>
+          <div class="author-socials">
+            <div class="soc-btn" title="Twitter / X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></div>
+            <div class="soc-btn" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+            <div class="soc-btn" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-about -->
+
+<!-- ===================================================
+     PAGE: PRIVACY
+     =================================================== -->
+<div id="page-privacy" class="page">
+  <div class="priv-page">
+    <div class="priv-inner">
+      <div class="priv-header">
+        <p class="priv-kicker">Legal</p>
+        <h1 class="priv-title">Privacy Policy</h1>
+        <p class="priv-date">Last updated: June 13, 2026</p>
+      </div>
+      <div class="priv-body">
+        <p>Welcome to 東京フィード (Tokyo Feed). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website.</p>
+        <h2>1. Information We Collect</h2>
+        <p>We collect information you voluntarily provide when you:</p>
+        <ul>
+          <li>Subscribe to our newsletter (email address)</li>
+          <li>Submit a contact form (name, email address, message content)</li>
+          <li>Leave a comment on a blog post</li>
+        </ul>
+        <p>We also automatically collect certain information when you visit our site, including your IP address, browser type, operating system, referring URLs, and pages visited. This is standard web server log data and is collected via cookies and similar tracking technologies.</p>
+        <h2>2. How We Use Your Information</h2>
+        <p>We use the information we collect to:</p>
+        <ul>
+          <li>Send you our newsletter and editorial updates (only if you subscribed)</li>
+          <li>Respond to your enquiries and contact form submissions</li>
+          <li>Analyse site traffic to improve content and user experience</li>
+          <li>Detect and prevent fraudulent or malicious activity</li>
+          <li>Comply with applicable legal obligations</li>
+        </ul>
+        <h2>3. Cookies</h2>
+        <p>We use cookies — small text files stored on your device — to improve your browsing experience. These include:</p>
+        <ul>
+          <li><strong>Essential cookies:</strong> Required for the website to function correctly.</li>
+          <li><strong>Analytics cookies:</strong> Help us understand how visitors use the site (e.g. Google Analytics).</li>
+          <li><strong>Preference cookies:</strong> Remember your settings and preferences.</li>
+        </ul>
+        <p>You can control cookie settings through your browser. Disabling cookies may affect some site functionality.</p>
+        <h2>4. Third-Party Services</h2>
+        <p>We may use third-party services including Google Analytics, Google Fonts, Unsplash, and email service providers. These services have their own privacy policies. We do not sell your personal data to any third party.</p>
+        <h2>5. Data Retention</h2>
+        <p>We retain your personal data only for as long as necessary to fulfil the purposes outlined in this policy, or as required by law. Newsletter subscribers may unsubscribe at any time using the link in any email we send.</p>
+        <h2>6. Your Rights (GDPR)</h2>
+        <p>If you are located in the European Economic Area, you have the right to:</p>
+        <ul>
+          <li>Access the personal data we hold about you</li>
+          <li>Request correction of inaccurate data</li>
+          <li>Request deletion of your personal data ("right to be forgotten")</li>
+          <li>Object to or restrict our processing of your data</li>
+          <li>Request portability of your data</li>
+          <li>Lodge a complaint with a supervisory authority</li>
+        </ul>
+        <p>To exercise any of these rights, please <span style="color:var(--teal);cursor:pointer" onclick="goTo('contact')">contact us</span>.</p>
+        <h2>7. Security</h2>
+        <p>We implement appropriate technical and organisational measures to protect your personal information against unauthorised access, alteration, disclosure, or destruction. However, no method of transmission over the internet is 100% secure.</p>
+        <h2>8. Children's Privacy</h2>
+        <p>Our site is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has provided us with personal data, please contact us immediately.</p>
+        <h2>9. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time. The revised date at the top of this page indicates when it was last updated. We encourage you to review this policy periodically.</p>
+        <h2>10. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy or our data practices, please <span style="color:var(--teal);cursor:pointer" onclick="goTo('contact')">contact us here</span>.</p>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-privacy -->
+
+<!-- ===================================================
+     PAGE: CONTACT
+     =================================================== -->
+<div id="page-contact" class="page">
+  <div class="contact-page">
+    <div class="contact-grid">
+      <!-- Info -->
+      <div class="contact-info-col">
+        <p class="contact-kicker">Get In Touch</p>
+        <h1 class="contact-title">We'd Love to Hear From You</h1>
+        <p class="contact-sub">Whether you have a story tip, a collaboration idea, a correction, or just want to say hello — drop us a message and we'll get back to you within 48 hours.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="contact-detail-text"><h4>Email</h4><p>hello@thetokyofeed.com</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="contact-detail-text"><h4>Based In</h4><p>Tokyo, Japan 🇯🇵</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="contact-detail-text"><h4>Response Time</h4><p>Within 48 hours (weekdays)</p></div>
+        </div>
+        <p class="contact-socials-title">Follow Us</p>
+        <div class="contact-socials">
+          <div class="soc-btn" title="X / Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></div>
+          <div class="soc-btn" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+          <div class="soc-btn" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+        </div>
+      </div>
+      <!-- Form -->
+      <div class="contact-form-col">
+        <div class="form-card anim">
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="c-name">Name</label><input class="form-input" type="text" id="c-name" placeholder="Your full name" required/></div>
+              <div class="form-group"><label class="form-label" for="c-email">Email</label><input class="form-input" type="email" id="c-email" placeholder="your@email.com" required/></div>
+            </div>
+            <div class="form-group"><label class="form-label" for="c-subject">Subject</label>
+              <select class="form-select form-input" id="c-subject">
+                <option value="">Select a topic…</option>
+                <option>Story Tip</option>
+                <option>Collaboration / Partnership</option>
+                <option>Press Enquiry</option>
+                <option>Correction or Feedback</option>
+                <option>Newsletter</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label" for="c-msg">Message</label><textarea class="form-textarea" id="c-msg" placeholder="Tell us what's on your mind…" required></textarea></div>
+            <div class="form-submit-wrap"><button type="submit" class="btn btn-primary" id="contact-submit">Send Message</button></div>
+          </form>
+          <div class="contact-success hidden" id="contact-success">✅ Message sent! We'll be in touch within 48 hours. Arigato! 🙏</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-contact -->
+
+<!-- ===================================================
+     FOOTER (shared)
+     =================================================== -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo" onclick="goTo('home')" style="display: flex; flex-direction: row; align-items: center; gap: 10px; margin-bottom: 16px; cursor: pointer;">
+        <img src="data:image/png;base64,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" alt="Tokyo Feed Logo" style="height: 36px; width: auto; display: block;" />
+        <div style="display: flex; flex-direction: column; line-height: 1;">
+          <span class="logo-jp">東京フィード</span>
+          <span class="logo-en">TOKYO FEED</span>
+        </div>
+      </div>
+      <p class="footer-tag">Experience real Japan from the front row. Language is no barrier.</p>
+      <div class="footer-socials">
+        <div class="soc-link" title="X / Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></div>
+        <div class="soc-link" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div class="soc-link" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+      </div>
+    </div>
+    <div class="footer-nav-grid">
+      <div class="fc">
+        <h3 class="fc-title">Categories</h3>
+        <ul>
+          <li><span onclick="goTo('culture')">Culture &amp; Arts</span></li>
+          <li><span onclick="goTo('sports')">Sports &amp; J-League</span></li>
+          <li><span onclick="goTo('food')">Street Food</span></li>
+          <li><span onclick="goTo('travel')">Travel Guides</span></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h3 class="fc-title">Site</h3>
+        <ul>
+          <li><span onclick="goTo('about')">About</span></li>
+          <li><span onclick="goTo('contact')">Contact</span></li>
+          <li><span onclick="goTo('privacy')">Privacy Policy</span></li>
+          <li><span onclick="goTo('home');setTimeout(()=>document.getElementById('home-latest').scrollIntoView({behavior:'smooth'}),200)">Newsletter</span></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h3 class="fc-title">Stay Updated</h3>
+        <p class="footer-nl-text">Weekly Tokyo stories in your inbox. No spam.</p>
+        <form class="footer-form" id="footer-form" novalidate>
+          <input type="email" id="footer-email" placeholder="your@email.com" aria-label="Email"/>
+          <button type="submit" class="btn btn-primary btn-sm" id="footer-sub-btn">Go</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 東京フィード · Tokyo Feed. All rights reserved. · <span style="cursor:pointer;color:var(--teal)" onclick="goTo('privacy')">Privacy</span> · <span style="cursor:pointer;color:var(--teal)" onclick="goTo('contact')">Contact</span></p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="btt" id="btt" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- ===================================================
+     JAVASCRIPT — ALL INLINE
+     =================================================== -->
+<script>
+/* =====================================================
+   SPA ROUTER
+   ===================================================== */
+var currentPage = 'home';
+
+function goTo(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(function(p) {
+    p.classList.remove('active','page-fade');
+  });
+  // Show target
+  var target = document.getElementById('page-' + pageId);
+  if (!target) return;
+  target.classList.add('active','page-fade');
+  currentPage = pageId;
+  // Update nav active states
+  document.querySelectorAll('.nav-link').forEach(function(l) {
+    l.classList.toggle('active', l.dataset.page === pageId);
+  });
+  document.querySelectorAll('.mobile-link').forEach(function(l) {
+    l.classList.toggle('active', l.dataset.page === pageId);
+  });
+  // Scroll to top
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  // Update hash
+  window.location.hash = pageId === 'home' ? '' : pageId;
+  // Trigger animations for new page
+  setTimeout(initAnim, 100);
+  // Update page title
+  var titles = {
+    home: '東京フィード | Tokyo Feed – Real Japan, Front Row',
+    culture: 'Culture & Arts | 東京フィード',
+    sports: 'Sports & J-League | 東京フィード',
+    food: 'Tokyo Food Guide | 東京フィード',
+    travel: 'Travel Guides | 東京フィード',
+    about: 'About | 東京フィード',
+    privacy: 'Privacy Policy | 東京フィード',
+    contact: 'Contact | 東京フィード'
+  };
+  document.title = titles[pageId] || titles.home;
+}
+
+// Handle hash on load
+(function() {
+  var hash = window.location.hash.replace('#','');
+  var valid = ['home','culture','sports','food','travel','about','privacy','contact'];
+  if (hash && valid.indexOf(hash) > -1) {
+    goTo(hash);
+  }
+})();
+
+// Handle browser back/forward
+window.addEventListener('hashchange', function() {
+  var hash = window.location.hash.replace('#','');
+  var valid = ['home','culture','sports','food','travel','about','privacy','contact'];
+  if (hash && valid.indexOf(hash) > -1 && hash !== currentPage) {
+    goTo(hash);
+  } else if (!hash && currentPage !== 'home') {
+    goTo('home');
+  }
+});
+
+/* =====================================================
+   NAVBAR SCROLL
+   ===================================================== */
+var navbar = document.getElementById('navbar');
+window.addEventListener('scroll', function() {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive: true});
+
+/* =====================================================
+   BACK TO TOP
+   ===================================================== */
+var btt = document.getElementById('btt');
+window.addEventListener('scroll', function() {
+  btt.classList.toggle('visible', window.scrollY > 400);
+}, {passive: true});
+btt.addEventListener('click', function() {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+/* =====================================================
+   SEARCH
+   ===================================================== */
+var searchBtn   = document.getElementById('search-btn');
+var searchBar   = document.getElementById('search-bar');
+var searchClose = document.getElementById('search-close');
+var searchInput = document.getElementById('search-input');
+
+searchBtn.addEventListener('click', function() {
+  searchBar.classList.add('open');
+  setTimeout(function() { searchInput.focus(); }, 100);
+});
+searchClose.addEventListener('click', function() {
+  searchBar.classList.remove('open');
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') searchBar.classList.remove('open');
+});
+
+/* =====================================================
+   MOBILE MENU
+   ===================================================== */
+var hamburger     = document.getElementById('hamburger');
+var mobileMenu    = document.getElementById('mobile-menu');
+var mobileOverlay = document.getElementById('mobile-overlay');
+var mobileClose   = document.getElementById('mobile-close');
+
+function openMobile() {
+  mobileMenu.classList.add('open');
+  mobileOverlay.classList.add('open');
+  hamburger.setAttribute('aria-expanded','true');
+  document.body.style.overflow = 'hidden';
+  var s = hamburger.querySelectorAll('span');
+  s[0].style.transform = 'translateY(7px) rotate(45deg)';
+  s[1].style.opacity = '0';
+  s[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+}
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+  mobileOverlay.classList.remove('open');
+  hamburger.setAttribute('aria-expanded','false');
+  document.body.style.overflow = '';
+  var s = hamburger.querySelectorAll('span');
+  s[0].style.transform = '';
+  s[1].style.opacity = '';
+  s[2].style.transform = '';
+}
+hamburger.addEventListener('click', openMobile);
+mobileClose.addEventListener('click', closeMobile);
+mobileOverlay.addEventListener('click', closeMobile);
+
+/* =====================================================
+   NEWSLETTER FORM
+   ===================================================== */
+var nlForm    = document.getElementById('nl-form');
+var nlSuccess = document.getElementById('nl-success');
+var nlEmail   = document.getElementById('nl-email');
+
+nlForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (!nlEmail.value || !nlEmail.validity.valid) {
+    nlEmail.style.borderColor = '#ef4444';
+    nlEmail.focus();
+    setTimeout(function() { nlEmail.style.borderColor = ''; }, 2000);
+    return;
+  }
+  nlForm.classList.add('hidden');
+  nlSuccess.classList.remove('hidden');
+});
+
+/* =====================================================
+   FOOTER FORM
+   ===================================================== */
+var footerForm = document.getElementById('footer-form');
+var footerBtn  = document.getElementById('footer-sub-btn');
+footerForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  footerBtn.textContent = '✓';
+  footerBtn.disabled = true;
+  document.getElementById('footer-email').value = '';
+  setTimeout(function() { footerBtn.textContent = 'Go'; footerBtn.disabled = false; }, 3000);
+});
+
+/* =====================================================
+   CONTACT FORM
+   ===================================================== */
+var contactForm    = document.getElementById('contact-form');
+var contactSuccess = document.getElementById('contact-success');
+
+contactForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  var name  = document.getElementById('c-name').value.trim();
+  var email = document.getElementById('c-email').value.trim();
+  var msg   = document.getElementById('c-msg').value.trim();
+  if (!name || !email || !msg) return;
+  contactForm.classList.add('hidden');
+  contactSuccess.classList.remove('hidden');
+});
+
+/* =====================================================
+   LOAD MORE (placeholder)
+   ===================================================== */
+var loadMoreBtn = document.getElementById('load-more-btn');
+if (loadMoreBtn) {
+  loadMoreBtn.addEventListener('click', function() {
+    loadMoreBtn.textContent = 'Loading…';
+    loadMoreBtn.disabled = true;
+    setTimeout(function() {
+      loadMoreBtn.textContent = 'No more articles';
+      loadMoreBtn.style.opacity = '0.5';
+    }, 1200);
+  });
+}
+
+/* =====================================================
+   SCROLL ANIMATIONS
+   ===================================================== */
+function initAnim() {
+  var els = document.querySelectorAll('.page.active .anim:not(.vis)');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function(el) { el.classList.add('vis'); });
+    return;
+  }
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry, i) {
+      if (entry.isIntersecting) {
+        var el = entry.target;
+        var idx = Array.from(document.querySelectorAll('.page.active .anim')).indexOf(el);
+        el.style.transitionDelay = (idx % 4) * 0.08 + 's';
+        el.classList.add('vis');
+        obs.unobserve(el);
+      }
+    });
+  }, {threshold: 0.1, rootMargin: '0px 0px -30px 0px'});
+  els.forEach(function(el) { obs.observe(el); });
+}
+initAnim();
+
+/* =====================================================
+   HERO PARALLAX
+   ===================================================== */
+var heroBg = document.querySelector('.hero-bg');
+window.addEventListener('scroll', function() {
+  if (!heroBg || currentPage !== 'home') return;
+  var s = window.scrollY;
+  if (s < window.innerHeight) heroBg.style.transform = 'translateY(' + (s * 0.25) + 'px)';
+}, {passive: true});
+
+/* =====================================================
+   TICKER PAUSE ON HOVER (JS fallback)
+   ===================================================== */
+var tickerTrack = document.getElementById('ticker-track');
+var tickerBar   = tickerTrack && tickerTrack.closest('.ticker');
+if (tickerBar && tickerTrack) {
+  tickerBar.addEventListener('mouseenter', function() { tickerTrack.style.animationPlayState = 'paused'; });
+  tickerBar.addEventListener('mouseleave', function() { tickerTrack.style.animationPlayState = 'running'; });
+}
+</script>
+</body>
+</html>
